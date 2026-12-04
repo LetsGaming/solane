@@ -392,3 +392,8 @@ test('clouds in front of terrain start at the real base of the layer, never at t
   assert.doesNotMatch(over, /CLOUD_BASE_DROP/);
   assert.match(read('include/sky/clouds/texel.glsl'), /cloud_terrain_span\(ray\.dir, start, stop\)/);
 });
+
+test('#16 line geometry takes the light only where it carries a lightmap, so overlay boxes stay as drawn', () => {
+  const program = fs.readFileSync(path.join(import.meta.dirname, '..', '..', 'shaders', 'program', 'gbuffers_opaque.glsl'), 'utf8');
+  assert.match(program, /if \(renderStage != MC_RENDER_STAGE_OUTLINE && v_lm\.x \+ v_lm\.y > 0\.001\) \{\s*col = light_surface\(/);
+});

@@ -126,7 +126,8 @@ flat in float v_emit_id;
 #include "/include/sky/fog.glsl"
 uniform int renderStage;
 // Overlay boxes and lines (Litematica, malilib, block outline) are drawn as forward, unlit colour with the vertex alpha.
-// Leads come through the same program in the entity stage: they are world geometry and take the light.
+// Leads come through the same program: they are world geometry and carry a lightmap. Overlay boxes carry none, so they
+// stay as drawn.
 // Alpha is doubled and clamped because the vertex alpha of vanilla style overlays is low for the HDR scene.
 layout(location = 0) out vec4 out_c3;
 
@@ -136,7 +137,7 @@ void main() {
     discard;
   }
   vec3 col = srgb_to_linear(v_color.rgb);
-  if (renderStage == MC_RENDER_STAGE_ENTITIES) {
+  if (renderStage != MC_RENDER_STAGE_OUTLINE && v_lm.x + v_lm.y > 0.001) {
     col = light_surface(col, vec3(0.0, 1.0, 0.0), v_lm, 1.0, GB_FLAG_NO_SHADOW, v_rel);
   }
   col = fog_apply(col, v_rel, v_rel / max(length(v_rel), 0.0001));
