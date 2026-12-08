@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Changed
+- Quality and Ultra no longer darken rooms between lamps in blotches.
+
 ### Fixed
 - Lava, glowstone and other light blocks glow in the far terrain of Voxy too.
 - Far ice and stained glass no longer look like water.
