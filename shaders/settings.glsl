@@ -135,11 +135,11 @@
 #define EXPOSURE_ADAPT_TIME 0.8
 #define GRADE_COMPRESS 0.6
 
-// Dev switches, not options. shaders.properties repeats both lines: Iris preprocesses it with the options only. 1 bakes
+// Internal switches, not options. shaders.properties repeats both lines: Iris preprocesses it with the options only. 1 bakes
 // the cloud weather map into images (sky/clouds/bake.glsl). The texel width is 4 or 8 blocks.
 #define CLOUD_WEATHER_BAKE 0
 #define CLOUD_WEATHER_TEXEL 8
-// Dev switches, 0 is off. They are not menu options.
+// Internal switches, 0 is off. They are not menu options.
 // Sky map pass: 1 marches the clouds cheaper, 2 also leaves out the detail noise.
 #define SKYMAP_DEV_CLOUDS 0
 // 1: the sky map updates the directions behind the camera every 16 frames.

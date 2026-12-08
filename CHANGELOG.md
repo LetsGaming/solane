@@ -3,6 +3,9 @@
 ## Unreleased
 
 ### Changed
+- Clouds cost less: the game computes a quarter of the cloud pixels each frame and reuses the weather pattern.
+- The sky in water reflections is cheaper, and it updates slowly while no water is on screen.
+- Clouds seen from under water are cheaper.
 - Quality and Ultra no longer darken rooms between lamps in blotches.
 
 ### Fixed
