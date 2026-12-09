@@ -25,7 +25,10 @@ Balanced is the default preset. Pick Fast or Low-end PC if the game runs slowly.
 - Needs a graphics card and driver with OpenGL 4.3 (compute shaders). macOS cannot load the pack.
 - Iris with Sodium. OptiFine is not tested.
 - Voxy works. Distant Horizons does not.
-- Tested on Minecraft 26.3 with Iris 1.11.7, on an AMD graphics card only.
+- Fully tested on Minecraft 26.3 with Iris 1.11.7, on an AMD graphics card only.
+- Also loaded and checked (a world by day, in rain and at night with lamps, Balanced and High) with Fabric and Iris on 26.4 and 26.3 (Iris 1.12.3), 26.2 (Iris 1.11.4 with Sodium 0.9.2), 1.21.11 (Iris 1.10.8) and 1.21.1 (Iris 1.8.14 beta). Nothing else was checked on these versions.
+- Does not load on 26.1.x: the Iris 1.11.4 build for 26.1 cannot patch the pack.
+- Iris 1.11.4 needs Sodium 0.9.2. Sodium 0.9.4 needs Iris 1.12 or newer.
 
 ## More
 
