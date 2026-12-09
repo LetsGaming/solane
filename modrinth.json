@@ -1,0 +1,6 @@
+{
+  "gameVersions": ["26.4", "26.3", "26.2", "1.21.11", "1.21.1"],
+  "loaders": ["iris"],
+  "versionType": "release",
+  "dependencies": [{ "project_id": "YL57xq9U", "dependency_type": "required" }]
+}

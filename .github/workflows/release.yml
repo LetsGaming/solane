@@ -3,6 +3,9 @@ name: Release
 # A tag v1.2.3 checks the pack, builds the zip and publishes a release with it. The notes are the Highlights of the
 # version section in CHANGELOG.md, so add that section before you tag.
 # "Run workflow" on the Actions page does the same checks and keeps the zip as an artifact, without a release.
+# After the release, the modrinth job uploads the same zip to Modrinth with the whole CHANGELOG.md section as its changelog.
+# Game versions and loaders are in modrinth.json. It needs the secret MODRINTH_TOKEN (scope: create versions) and the
+# variable MODRINTH_PROJECT_ID; without them it prints a notice and publishes nothing.
 # Only the publish job may write to the repository. Actions are pinned to a commit; change the commit and the comment
 # together when you update one.
 on:
@@ -63,3 +66,30 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release create "$GITHUB_REF_NAME" release/solane-*.zip --repo "$GITHUB_REPOSITORY" --title "Solane ${GITHUB_REF_NAME#v}" --notes-file release/notes.md
+
+  modrinth:
+    if: github.ref_type == 'tag'
+    needs: publish
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 24
+
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: release-files
+          path: dist
+
+      - name: Publish to Modrinth
+        env:
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+          MODRINTH_PROJECT_ID: ${{ vars.MODRINTH_PROJECT_ID }}
+        run: |
+          if [[ -z "$MODRINTH_TOKEN" || -z "$MODRINTH_PROJECT_ID" ]]; then
+            echo "::notice::Modrinth is not set up: add the secret MODRINTH_TOKEN and the variable MODRINTH_PROJECT_ID. Nothing was published there."
+            exit 0
+          fi
+          node tools/publish_modrinth.mjs --version "${GITHUB_REF_NAME#v}"
