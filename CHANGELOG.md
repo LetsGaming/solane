@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 1.2.0 - 2026-12-09
+
 ### Changed
 - Clouds cost less: the game computes a quarter of the cloud pixels each frame and reuses the weather pattern.
 - The sky in water reflections is cheaper, and it updates slowly while no water is on screen.
