@@ -4,6 +4,15 @@
 
 ## 1.2.0 - 2026-12-09
 
+### Highlights
+- Clouds, sky reflections and clouds under water cost much less. At 1440p on an RX 9060 XT, Quality goes from 7.1 to 5.3 ms and Ultra from 13.7 to 6.4 ms.
+- Quality and Ultra no longer darken rooms between lamps in blotches.
+- Clouds now cover peaks and tall builds inside the cloud layer.
+- Voxy: far glow blocks shine like near ones, and far ice no longer looks like water.
+- Colored light passes slabs and fence posts, and conduits and ender chests give colored light.
+- Leads no longer glow in the dark with Litematica Support on.
+- Fully tested on Minecraft 26.3 with Iris 1.11.7. Also loaded and checked on 26.4, 26.2, 1.21.11 and 1.21.1 (see the README). It does not load on 26.1.x.
+
 ### Changed
 - Clouds cost less: the game computes a quarter of the cloud pixels each frame and reuses the weather pattern.
 - The sky in water reflections is cheaper, and it updates slowly while no water is on screen.
