@@ -137,23 +137,23 @@
 
 // Internal switches, not options. shaders.properties repeats both lines: Iris preprocesses it with the options only. 1 bakes
 // the cloud weather map into images (sky/clouds/bake.glsl). The texel width is 4 or 8 blocks.
-#define CLOUD_WEATHER_BAKE 0
+#define CLOUD_WEATHER_BAKE 1
 #define CLOUD_WEATHER_TEXEL 8
 // Internal switches, 0 is off. They are not menu options.
 // Sky map pass: 1 marches the clouds cheaper, 2 also leaves out the detail noise.
-#define SKYMAP_DEV_CLOUDS 0
+#define SKYMAP_DEV_CLOUDS 1
 // 1: the sky map updates the directions behind the camera every 16 frames.
 #define SKYMAP_DEV_BACK 0
 // 1: with no water on screen the sky map only gets a slow refresh.
-#define SKYMAP_DEV_IDLE 0
+#define SKYMAP_DEV_IDLE 1
 // 1: a cheaper cloud march while the eye is under water.
-#define CLOUD_DEV_UNDERWATER 0
+#define CLOUD_DEV_UNDERWATER 1
 // shaders.properties repeats the next two lines.
 // 1: the cloud history is reprojected through a per pixel cloud distance (colortex14) and the cloud wind.
 #define CLOUD_DEV_REPROJECT 0
 // 1: deferred1_a.csh marches 1 cloud texel of 4 per frame and deferred1 reconstructs the buffer. Includes the
 // reprojection of CLOUD_DEV_REPROJECT.
-#define CLOUD_DEV_AMORTIZE 0
+#define CLOUD_DEV_AMORTIZE 1
 
 // Derived switches. Defines inside a conditional are not options. Shaders read TAA_ENABLED, AA_FXAA and CLOUD_DENOISE.
 #if EDGE_SMOOTHING == 2

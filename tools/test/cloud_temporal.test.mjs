@@ -148,10 +148,13 @@ test('the history weights of the cubic read sum to 1 and give the texel itself a
   for (const f of [0.1, 0.5, 0.93]) assert.ok(Math.abs(weights(f).reduce((a, b) => a + b, 0) - 1) < 1e-12);
 });
 
-test('the two dev defines of shaders.properties repeat settings.glsl and are off', () => {
-  for (const name of ['CLOUD_DEV_REPROJECT', 'CLOUD_DEV_AMORTIZE']) {
-    for (const text of [settings, properties]) {
-      assert.match(text, new RegExp(String.raw`^#define ${name} 0$`, 'm'), name);
+test('the shipped cloud and sky map switches, and shaders.properties repeats the ones it reads', () => {
+  const shipped = { CLOUD_WEATHER_BAKE: 1, CLOUD_DEV_AMORTIZE: 1, CLOUD_DEV_REPROJECT: 0, CLOUD_DEV_UNDERWATER: 1,
+    SKYMAP_DEV_CLOUDS: 1, SKYMAP_DEV_IDLE: 1, SKYMAP_DEV_BACK: 0 };
+  const repeated = ['CLOUD_WEATHER_BAKE', 'CLOUD_DEV_AMORTIZE', 'CLOUD_DEV_REPROJECT'];
+  for (const [name, value] of Object.entries(shipped)) {
+    for (const text of repeated.includes(name) ? [settings, properties] : [settings]) {
+      assert.match(text, new RegExp(String.raw`^#define ${name} ${value}$`, 'm'), name);
     }
   }
 });
