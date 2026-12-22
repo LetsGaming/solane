@@ -6,8 +6,8 @@ name: Release
 # After the release, the modrinth job uploads the same zip to Modrinth with the whole CHANGELOG.md section as its changelog.
 # Game versions and loaders are in modrinth.json. It needs the secret MODRINTH_TOKEN (scope: create versions) and the
 # variable MODRINTH_PROJECT_ID; without them it prints a notice and publishes nothing.
-# Only the publish job may write to the repository. Actions are pinned to a commit; change the commit and the comment
-# together when you update one.
+# The checks, the notes and the publish step are in LetsGaming/workflows. Only the publish job may write to the
+# repository. Actions are pinned to a commit; change the commit and the comment together when you update one.
 on:
   push:
     tags: ['v*']
@@ -51,21 +51,14 @@ jobs:
           if-no-files-found: ignore
 
   publish:
-    if: github.ref_type == 'tag'
     needs: build
-    runs-on: ubuntu-latest
     permissions:
       contents: write
-    steps:
-      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
-        with:
-          name: release-files
-          path: release
-
-      - name: Publish the release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" release/solane-*.zip --repo "$GITHUB_REPOSITORY" --title "Solane ${GITHUB_REF_NAME#v}" --notes-file release/notes.md
+    uses: LetsGaming/workflows/.github/workflows/release.yml@v1
+    with:
+      artifact: release-files
+      notes: artifact
+      title: Solane {version}
 
   modrinth:
     if: github.ref_type == 'tag'
