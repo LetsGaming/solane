@@ -7,16 +7,20 @@
 // hemisphere, in world space, written once per frame into colortex12 by the pass deferred4 (program/deferred_skymap.glsl).
 // Layout: a disc in the texture. Radius r = 1 - y^SKYMAP_Q, with y the world up component of the direction, so the zenith
 // is the center and the horizon is the rim; the angle is the azimuth of the direction (world x and z). The exponent packs
-// more texels near the horizon, where the cloud detail is small and where water reflects most. Texels outside the disc
-// hold the horizon color.
+// more texels near the horizon, where the cloud detail is small and where water reflects most. Texels farther out than
+// skymap_reach are never written.
 // Channels: rgb radiance, a 1 valid, 0 written under water (stale). Writer: deferred4. Readers: deferred4 (history) and
 // the water reflection (skymap_sample).
+
+// water_reflect_dir adds this to the squared y, so a reflected direction never gets closer to the horizon than
+// y = sqrt(WATER_REFLECT_FOLD / (1 + WATER_REFLECT_FOLD)).
+const float WATER_REFLECT_FOLD = 0.0009;
 
 // Shared by the water shading and the screen space reflection: the reflected direction with a smooth fold at the horizon
 // (a reflection that points into the water is mirrored up) and the surface roughness from the wave normal.
 vec3 water_reflect_dir(vec3 dir, vec3 n) {
   vec3 r = reflect(dir, n);
-  r.y = sqrt(r.y * r.y + 0.0009);
+  r.y = sqrt(r.y * r.y + WATER_REFLECT_FOLD);
   return normalize(r);
 }
 
@@ -76,10 +80,11 @@ const float SKYMAP_Q = 0.6;
 const float SKYMAP_BLUR_SCALE = 0.1;
 const float SKYMAP_MAX_ROUGH = 0.5;
 
-// Radius in disc units (1 is the rim) up to which a texel can be read: the rim, twice the largest tap offset (uv to disc units) and
-// two texels of the bilinear footprint.
+// Radius in disc units (1 is the rim) up to which a texel can be read: the radius of the lowest direction of water_reflect_dir,
+// twice the largest tap offset (uv to disc units) and three texels for the bilinear footprint, which needs sqrt(2).
 float skymap_reach(vec2 size) {
-  return 1.0 + 2.0 * SKYMAP_MAX_ROUGH * SKYMAP_BLUR_SCALE + 4.0 / min(size.x, size.y);
+  float low_r = 1.0 - pow(sqrt(WATER_REFLECT_FOLD / (1.0 + WATER_REFLECT_FOLD)), SKYMAP_Q);
+  return low_r + 2.0 * SKYMAP_MAX_ROUGH * SKYMAP_BLUR_SCALE + 6.0 / min(size.x, size.y);
 }
 
 #if SKYMAP_DEV_BACK > 0
