@@ -44,6 +44,15 @@ test('#10 the star lookup rotates by minus the sky angle and the moon disc hides
   assert.match(sky, /moon_cover = disc;/);
 });
 
+test('the solid terrain program is the terrain program without its alpha test', () => {
+  for (const dim of ['world0', 'world-1', 'world1']) {
+    assert.equal(read(`${dim}/gbuffers_terrain_solid.vsh`), read(`${dim}/gbuffers_terrain.vsh`), dim);
+    assert.equal(read(`${dim}/gbuffers_terrain_solid.fsh`).replace(/#define GBUF_SOLID\r?\n/, ''), read(`${dim}/gbuffers_terrain.fsh`), dim);
+    assert.match(read(`${dim}/gbuffers_terrain_solid.fsh`), /#define GBUF_SOLID/, dim);
+  }
+  assert.match(read('program/gbuffers_opaque.glsl'), /#ifndef GBUF_SOLID\r?\n  if \(alpha < 0\.1\) \{\r?\n    discard;/);
+});
+
 test('#15 the glint program adds its light to the forward colortex3 of the hand and leaves it alone elsewhere', () => {
   for (const dim of ['world0', 'world-1', 'world1']) {
     assert.match(read(`${dim}/gbuffers_armor_glint.fsh`), /\/\* DRAWBUFFERS:23 \*\//, `${dim} glint writes colortex2 and colortex3`);

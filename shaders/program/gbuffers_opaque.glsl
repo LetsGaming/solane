@@ -211,9 +211,12 @@ void main() {
     }
   }
 #endif
+// Iris draws the solid layer with no alpha test, and a program without discard can write depth early.
+#ifndef GBUF_SOLID
   if (alpha < 0.1) {
     discard;
   }
+#endif
 #if defined(GBUF_HAND_LIT)
   // Translucent items are left to the hand_water program, which uses the texture alpha.
   if (tex.a < 0.99) {
