@@ -7,7 +7,8 @@ name: Release
 # Game versions and loaders are in modrinth.json. It needs the secret MODRINTH_TOKEN (scope: create versions) and the
 # variable MODRINTH_PROJECT_ID; without them it prints a notice and publishes nothing.
 # The checks, the notes and the publish step are in LetsGaming/workflows. Only the publish job may write to the
-# repository. Actions are pinned to a commit; change the commit and the comment together when you update one.
+# repository. Actions and the shared workflow are pinned to a commit; change the commit and the comment together when
+# you update one.
 on:
   push:
     tags: ['v*']
@@ -54,7 +55,7 @@ jobs:
     needs: build
     permissions:
       contents: write
-    uses: LetsGaming/workflows/.github/workflows/release.yml@v1
+    uses: LetsGaming/workflows/.github/workflows/release.yml@7b408a5d4ba87e125c8b009fb97acab1d1b719d9 # v1
     with:
       artifact: release-files
       notes: artifact
