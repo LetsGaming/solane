@@ -55,7 +55,7 @@ jobs:
     needs: build
     permissions:
       contents: write
-    uses: LetsGaming/workflows/.github/workflows/release.yml@7b408a5d4ba87e125c8b009fb97acab1d1b719d9 # v1
+    uses: LetsGaming/workflows/.github/workflows/release.yml@b266c4d7286eb6f1da6cdf7903882937bcf2f144 # v1
     with:
       artifact: release-files
       notes: artifact
