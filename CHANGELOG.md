@@ -5,6 +5,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+- Solid blocks are drawn without a transparency test, and the sky map for water reflections skips an unused border. Together this saves 0.03 to 0.08 ms per frame at 1440p on an RX 9060 XT.
+
 ## [1.2.0] - 2026-12-09
 
 ### Highlights
