@@ -1,8 +1,11 @@
 # Changelog
 
-## Unreleased
+All notable changes to this project are documented in this file.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## 1.2.0 - 2026-12-09
+## [Unreleased]
+
+## [1.2.0] - 2026-12-09
 
 ### Highlights
 - Clouds, sky reflections and clouds under water cost much less. At 1440p on an RX 9060 XT, Quality goes from 7.1 to 5.3 ms and Ultra from 13.7 to 6.4 ms.
@@ -41,7 +44,7 @@
 - Snow is no longer stretched and thinned by the rain style.
 - Smooth Edges: Smooth keeps its precision while you move far from the world origin.
 
-## 1.1.0 - 2026-12-02
+## [1.1.0] - 2026-12-02
 
 ### Highlights
 - Cloud bottoms are no longer one flat line. They hang at different heights, by day, at night and in rain.
@@ -81,7 +84,7 @@
 - The AO pass runs in the Overworld only. Far chunk water skips the sky map and depth reads, and the screen reflection returns early beyond 150 blocks. The sky map skips texels that no reader can reach, the shadow filter uses one sine and cosine, and the cloud shadow map is not marched at night and in rain. These give the same picture; their saving was not measurable in the test scenes.
 - The new cloud bottoms cost more: 0.07 to 0.15 ms at Balanced and up to 1.2 ms at Cloud Quality 3 and Ultra.
 
-## 1.0.0 - 2026-11-30
+## [1.0.0] - 2026-11-30
 
 ### Highlights
 - First release of Solane, a shader pack for Minecraft Java Edition with Iris.

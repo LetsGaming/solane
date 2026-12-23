@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 //   node tools/release_notes.mjs --version 1.0.0 [--url URL_OF_CHANGELOG]
 export function releaseNotes(changelog, version, url) {
   const lines = changelog.split(/\r?\n/);
-  const start = lines.findIndex(l => l === `## ${version}` || l.startsWith(`## ${version} `));
+  const start = lines.findIndex(l => l.startsWith(`## [${version}]`));
   if (start < 0) throw new Error(`CHANGELOG.md has no section for ${version}`);
   const next = lines.findIndex((l, i) => i > start && l.startsWith('## '));
   const section = lines.slice(start + 1, next < 0 ? lines.length : next);

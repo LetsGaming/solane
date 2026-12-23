@@ -10,9 +10,9 @@ const node = args => spawnSync(process.execPath, args, { cwd: root, encoding: 'u
 
 const LOG = `# Changelog
 
-## Unreleased
+## [Unreleased]
 
-## 1.2.0 - 2030-01-02
+## [1.2.0] - 2030-01-02
 
 ### Highlights
 - A new thing.
@@ -20,7 +20,7 @@ const LOG = `# Changelog
 ### Fixed
 - A detail.
 
-## 1.1.0 - 2029-01-01
+## [1.1.0] - 2029-01-01
 
 ### Highlights
 - An old thing.

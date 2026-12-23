@@ -12,7 +12,7 @@ const VERSION_TYPES = ['release', 'beta', 'alpha'];
 
 export function changelogSection(changelog, version) {
   const lines = changelog.split(/\r?\n/);
-  const start = lines.findIndex(l => l === `## ${version}` || l.startsWith(`## ${version} `));
+  const start = lines.findIndex(l => l.startsWith(`## [${version}]`));
   if (start < 0) throw new Error(`CHANGELOG.md has no section for ${version}`);
   const next = lines.findIndex((l, i) => i > start && l.startsWith('## '));
   const body = lines.slice(start + 1, next < 0 ? lines.length : next).join('\n').trim();
