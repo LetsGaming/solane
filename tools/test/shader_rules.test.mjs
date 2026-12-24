@@ -408,7 +408,7 @@ test('#16 line geometry takes the light only where it carries a lightmap, so ove
 });
 
 test('the Ultra cloud march uses 4 sun light taps and a shortest step of 8.5 blocks', () => {
-  const ultra = read('include/sky/clouds/config.glsl').split('#if CLOUD_QUALITY >= 3')[1].split('#elif CLOUD_QUALITY == 2')[0];
+  const ultra = /#if CLOUD_QUALITY >= 3\r?\nconst float CLOUD_FINE_MIN[\s\S]*?#elif CLOUD_QUALITY == 2/.exec(read('include/sky/clouds/config.glsl'))[0];
   assert.match(ultra, /const int CLOUD_LIGHT_TAPS = 4;/);
   assert.match(ultra, /const float CLOUD_FINE_MIN = 8\.5;/);
 });
