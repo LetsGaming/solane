@@ -44,7 +44,7 @@ tools/                   option registry, generators and checks
 | `math.glsl`, `color.glsl`, `noise.glsl`, `space.glsl` | small shared functions, `SEA_LEVEL`, time wrap helpers, depth and position conversion |
 | `atlas_nearest.glsl`, `drift.glsl`, `emitter.glsl`, `entity.glsl`, `foliage_wind.glsl` | surface and vertex features of the gbuffer and shadow programs |
 | `compat/labpbr.glsl` | labPBR reader (`COMPAT_LABPBR`) |
-| `lighting/` | `surface` (the entry point), `ambient`, `night`, `blocklight`, `lightfield`, `lightshadow`, `shadow`, `screen_sun`, `ao`, `caustics`, `ripples`, `wetness` |
+| `lighting/` | `surface` (the entry point), `ambient`, `frame` (per frame values of the lighting pass), `night`, `blocklight`, `lightfield`, `lightshadow`, `shadow`, `screen_sun`, `ao`, `caustics`, `ripples`, `wetness` |
 | `sky/` | `sky` (radiance, sun, moon, stars), `celestial` (sun and moon values), `fog`, `nether_fog`, `skymap`, `cloud_wind`, `clouds` |
 | `sky/clouds/` | `config`, `weather`, `density`, `shadow`, `light`, `march`, `thin` |
 | `post/` | `post_uniforms`, `exposure`, `bloom`, `tonemap`, `taa`, `fxaa`, `vl`, `dimvol`, `nether`, `upsample` |
@@ -58,7 +58,7 @@ Module owners:
 - **Sky and fog.** `sky/fog.glsl` owns `fog_apply`. It includes `water/optics.glsl` and `sky/nether_fog.glsl`.
 - **Clouds.** `sky/clouds.glsl` is the public interface. It includes the files in `sky/clouds/` in the order `config`, `weather`, `density`, `shadow`, `light`, `march`, `thin`, and holds stubs for the shadow functions when clouds or cloud shadows are off.
 - **Post.** Each file in `post/` owns one effect. `post/upsample.glsl` is the depth aware upsample of the reduced size march buffers.
-- **Lighting.** `lighting/surface.glsl` combines the other lighting files.
+- **Lighting.** `lighting/surface.glsl` combines the other lighting files. The vertex stage of `program/deferred_lighting.glsl` computes the values that depend only on uniforms and writes them to the flat varyings of `lighting/frame.glsl`. Its fragment stage defines `LIGHT_FRAME_IN`, so that the functions in `lighting/ambient.glsl`, `sky/celestial.glsl` and `sky/sky.glsl` read these varyings. All other programs compute the values themselves.
 
 ## Pass list
 

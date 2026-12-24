@@ -35,7 +35,8 @@ float fog_airmass(float y0, float dy, float d, float start_y, float h) {
 }
 
 float fog_hg(float c, float g) {
-  return (1.0 - g * g) / pow(1.0 + g * g - 2.0 * g * c, 1.5);
+  float x = 1.0 + g * g - 2.0 * g * c;
+  return (1.0 - g * g) / (x * sqrt(x));
 }
 
 #if DIMENSION == 0

@@ -21,12 +21,18 @@ float moon_weight() {
 }
 
 vec3 light_direction() {
+#ifdef LIGHT_FRAME_IN
+  return lf_light_dir.xyz;
+#else
   vec3 s = sun_dir_world();
   return normalize(s * sun_weight() - s * moon_weight() + vec3(0.0, 0.001, 0.0));
+#endif
 }
 
 vec3 light_color() {
-#if DIMENSION == 0
+#ifdef LIGHT_FRAME_IN
+  return lf_light_col.xyz;
+#elif DIMENSION == 0
   float h = sun_dir_world().y;
   vec3 sun_c = mix(vec3(1.0, 0.6, 0.32), vec3(1.0, 0.91, 0.76), smoothstep(0.0, 0.4, h));
   float sun_i = 2.5 * mix(0.45, 1.0, smoothstep(0.0, 0.35, h)) * sun_weight();
@@ -72,8 +78,13 @@ vec3 sky_ambient(vec3 n, float sky_lm) {
 #else
   float s = 1.0;
 #endif
+#ifdef LIGHT_FRAME_IN
+  vec3 top = lf_sky_top.xyz;
+  vec3 hor = lf_sky_side.xyz;
+#else
   vec3 top = sky_radiance(vec3(0.0, 1.0, 0.0));
   vec3 hor = sky_radiance(vec3(0.0, 0.0, 1.0));
+#endif
   float up = n.y * 0.5 + 0.5;
   vec3 sky_c = mix(hor * 0.55, top * 0.6 + hor * 0.4, up);
 #if DIMENSION == 0
@@ -129,7 +140,11 @@ vec3 nether_ambient(vec3 amb, float block_lm, vec3 n, float wy) {
 
 // Lowest allowed lit color: a cool tint pulled halfway toward the biome fog hue, at a linear luma of 0.0022.
 vec3 nether_floor_color() {
+#ifdef LIGHT_FRAME_IN
+  vec3 f = lf_sky_side.xyz;
+#else
   vec3 f = sky_radiance(vec3(0.0, 0.0, 1.0));
+#endif
   vec3 cool = NETHER_COOL_TINT;
   vec3 tint = mix(cool / luma(cool), f / max(luma(f), 0.0001), 0.5);
   return tint * 0.0022;

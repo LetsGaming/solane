@@ -64,6 +64,29 @@ vec3 nether_air_color(vec3 dir, float dist) {
 #endif
 #endif
 
+#if DIMENSION == 0
+// The terms of sky_radiance that do not depend on the direction.
+#ifdef LIGHT_FRAME_IN
+#define SKY_DAY(sy) lf_zen.w
+#define SKY_SUN_UP(sy) 0.0
+#define SKY_TW(sy) lf_hor.w
+#define SKY_ZEN(sun_up) lf_zen.xyz
+#define SKY_HOR(sun_up) lf_hor.xyz
+#define SKY_NIGHT_GAIN lf_cool.w
+#define SKY_COOL lf_cool.xyz
+#define SKY_WARM(day, sy) lf_sky_side.w
+#else
+#define SKY_DAY(sy) smoothstep(-0.18, 0.18, sy)
+#define SKY_SUN_UP(sy) smoothstep(-0.05, 0.5, sy)
+#define SKY_TW(sy) smoothstep(-0.20, -0.02, sy) * (1.0 - smoothstep(0.05, 0.4, sy)) * mix(1.0, 0.35, sky_night_amount())
+#define SKY_ZEN(sun_up) vec3(0.07, 0.20, 0.66) * mix(0.30, 1.0, sun_up)
+#define SKY_HOR(sun_up) vec3(0.58, 0.70, 0.90) * mix(0.35, 1.0, sun_up)
+#define SKY_NIGHT_GAIN NIGHT_BRIGHTNESS * mix(0.7, 1.0, moon_illumination())
+#define SKY_COOL mix(vec3(0.30, 0.28, 0.55), vec3(0.15, 0.27, 0.60), sky_night_amount())
+#define SKY_WARM(day, sy) SUNSET_WARMTH * day * smoothstep(-0.10, 0.04, sy) * (1.0 - smoothstep(0.20, 0.42, sy))
+#endif
+#endif
+
 vec3 sky_radiance(vec3 d) {
 #if DIMENSION == -1
 #if NETHER_ATMOSPHERE >= 1
@@ -100,17 +123,17 @@ vec3 sky_radiance(vec3 d) {
 #else
   vec3 s = sun_dir_world();
   float sy = s.y;
-  float day = smoothstep(-0.18, 0.18, sy);
-  float sun_up = smoothstep(-0.05, 0.5, sy);
-  float tw = smoothstep(-0.20, -0.02, sy) * (1.0 - smoothstep(0.05, 0.4, sy)) * mix(1.0, 0.35, sky_night_amount());
+  float day = SKY_DAY(sy);
+  float sun_up = SKY_SUN_UP(sy);
+  float tw = SKY_TW(sy);
   float e = clamp(d.y, 0.0, 1.0);
   float hz = exp(-e * 3.4);
 
-  vec3 zen = vec3(0.07, 0.20, 0.66) * mix(0.30, 1.0, sun_up);
-  vec3 hor = vec3(0.58, 0.70, 0.90) * mix(0.35, 1.0, sun_up);
+  vec3 zen = SKY_ZEN(sun_up);
+  vec3 hor = SKY_HOR(sun_up);
   vec3 day_c = mix(zen, hor, hz);
 
-  float night_gain = NIGHT_BRIGHTNESS * mix(0.7, 1.0, moon_illumination());
+  float night_gain = SKY_NIGHT_GAIN;
   vec3 night_c = mix(vec3(0.005, 0.009, 0.022), vec3(0.016, 0.026, 0.052), hz) * night_gain;
 
   vec3 c = mix(night_c, day_c, day);
@@ -122,13 +145,13 @@ vec3 sky_radiance(vec3 d) {
   float az2 = mix(0.3, 1.0, az01 * az01);
   // The cool end of the twilight ramp turns from violet to blue as the night deepens, so the night horizon haze and its
   // reflection in water do not read purple.
-  vec3 cool_c = mix(vec3(0.30, 0.28, 0.55), vec3(0.15, 0.27, 0.60), sky_night_amount());
+  vec3 cool_c = SKY_COOL;
   vec3 tw_col = mix(cool_c, vec3(1.0, 0.46, 0.18), az2 * smoothstep(-0.14, -0.02, sy));
   float hlen = smoothstep(0.0, 0.35, length(hd));
   c += tw_col * (tw * hz * hlen * (0.15 + 0.85 * az2) * 0.55);
 
   // Luma preserving pull toward orange for the lower sky at a low sun, in every azimuth. The day factor keeps it off at night.
-  float sw = SUNSET_WARMTH * day * smoothstep(-0.10, 0.04, sy) * (1.0 - smoothstep(0.20, 0.42, sy));
+  float sw = SKY_WARM(day, sy);
   float wt = saturate(sw * exp(-e * 2.4) * mix(0.55, 1.0, az01 * az01) * 2.0);
   c = mix(c, LUMA_ORANGE * luma(c), wt);
 

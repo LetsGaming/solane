@@ -3,9 +3,35 @@
 
 #ifdef STAGE_VERTEX
 
-#include "/program/fullscreen.glsl"
+#include "/include/lighting/ambient.glsl"
+#include "/include/lighting/frame.glsl"
+in vec3 vaPosition;
+
+void main() {
+  vec2 q = step(vec2(0.5), vaPosition.xy);
+  gl_Position = vec4(q * 2.0 - 1.0, 0.0, 1.0);
+  vec3 s = sun_dir_world();
+  lf_sun = vec4(s, day_factor());
+  lf_light_dir = vec4(light_direction(), lowsun_k());
+  lf_light_col = vec4(light_color(), sky_night_amount());
+  lf_sky_top = vec4(sky_radiance(vec3(0.0, 1.0, 0.0)), moon_phase_scale());
+  vec3 side = sky_radiance(vec3(0.0, 0.0, 1.0));
+#if DIMENSION == 0
+  float sy = s.y;
+  float day = SKY_DAY(sy);
+  float sun_up = SKY_SUN_UP(sy);
+  lf_sky_side = vec4(side, SKY_WARM(day, sy));
+  lf_zen = vec4(SKY_ZEN(sun_up), day);
+  lf_hor = vec4(SKY_HOR(sun_up), SKY_TW(sy));
+  lf_cool = vec4(SKY_COOL, SKY_NIGHT_GAIN);
+#else
+  lf_sky_side = vec4(side, 0.0);
+#endif
+}
 
 #else
+
+#define LIGHT_FRAME_IN 1
 
 #include "/include/math.glsl"
 #include "/include/color.glsl"

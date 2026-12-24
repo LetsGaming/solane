@@ -6,6 +6,9 @@
 
 #include "/include/uniforms.glsl"
 #include "/include/math.glsl"
+#ifdef LIGHT_FRAME_IN
+#include "/include/lighting/frame.glsl"
+#endif
 
 #ifndef LOD_PATH
 uniform int moonPhase;
@@ -24,7 +27,9 @@ vec3 end_island_dir(out float dist) {
 #define END_KEY_DIR vec3(-0.25, 0.75, 0.62)
 
 vec3 sun_dir_world() {
-#if DIMENSION == 0
+#ifdef LIGHT_FRAME_IN
+  return lf_sun.xyz;
+#elif DIMENSION == 0
   return normalize(mat3(gbufferModelViewInverse) * sunPosition);
 #elif DIMENSION == 1 && END_KEY_LIGHT == 2
   float idist;
@@ -38,13 +43,19 @@ vec3 sun_dir_world() {
 }
 
 float day_factor() {
+#ifdef LIGHT_FRAME_IN
+  return lf_sun.w;
+#else
   return smoothstep(DAY_RAMP_LO, DAY_RAMP_HI, sun_dir_world().y);
+#endif
 }
 
 // Weight of the low sun ground fill: 0 below a sun height of -0.04, 1 from 0.06 to 0.22, 0 from 0.5 up. Zero in rain and
 // outside the Overworld, so the fill never changes noon, night or rain.
 float lowsun_k() {
-#if DIMENSION == 0
+#ifdef LIGHT_FRAME_IN
+  return lf_light_dir.w;
+#elif DIMENSION == 0
   float h = sun_dir_world().y;
   return smoothstep(-0.04, 0.06, h) * (1.0 - smoothstep(0.22, 0.5, h)) * (1.0 - rainStrength);
 #else
@@ -54,7 +65,9 @@ float lowsun_k() {
 
 // 1 in deep night, 0 once the sun is clearly up. Always 0 outside the Overworld.
 float sky_night_amount() {
-#if DIMENSION == 0
+#ifdef LIGHT_FRAME_IN
+  return lf_light_col.w;
+#elif DIMENSION == 0
   return 1.0 - smoothstep(-0.14, 0.10, sun_dir_world().y);
 #else
   return 0.0;
@@ -67,7 +80,11 @@ float moon_illumination() {
 }
 
 float moon_phase_scale() {
+#ifdef LIGHT_FRAME_IN
+  return lf_sky_top.w;
+#else
   return mix(0.6, 1.0, moon_illumination());
+#endif
 }
 
 #endif
