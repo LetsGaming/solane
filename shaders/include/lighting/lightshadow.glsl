@@ -4,22 +4,27 @@
 #include "/include/lighting/lightfield.glsl"
 
 // Block light shadow volume (LIGHT_SHADOWS, docs/LIGHT_SHADOW_VOLUME.md). lightvis is RGBA8 over the same
-// 128 x 64 x 128 torus window as lightfield: rgb = direction toward the light * confidence * 0.5 + 0.5,
-// a = shadow factor (visibility times contact darkening), a = 0 marks an opaque voxel, an air voxel is never below 0.04.
+// 128 x 64 x 128 torus window as lightfield. rgb = the light source of the voxel (see ls_pack in the compute pass),
+// a = shadow factor, a = 0 marks an opaque voxel, an air voxel is never below 1 - LS_SHADOW_DEPTH.
 
 #if defined(LF_ACTIVE) && LIGHT_SHADOWS == 1
 #define LS_ACTIVE 1
-#define LS_STEPS 5
-#define LS_SHADOW_DEPTH 0.92
-#define LS_CONTACT 0.75
-#define LS_FACING_FLOOR 0.15
+#define LS_SHADOW_DEPTH 0.7
+// Light levels (1 level = 1 block of path) by which a hidden source must beat every visible one: none to full shadow.
+#define LS_GAP_LO 1.0
+#define LS_GAP_HI 4.0
+// Path distance to the hidden source over which its shadow fades out.
+#define LS_FADE_START 8
+#define LS_FADE_END 12
+// A source with this many non air neighbors sits flush in a wall, floor or ceiling.
+#define LS_EMBEDDED 4
 #endif
 
 #if defined(LS_ACTIVE) && defined(STAGE_FRAGMENT) && !defined(LOD_PATH)
 #define LS_SAMPLE 1
 uniform sampler3D lightvisTex;
 
-// Multiplier in 0.1 to 1 for the block light of a surface: 1 where the volume has no data or at the window edge.
+// Multiplier in 1 - LS_SHADOW_DEPTH to 1 for the block light of a surface: 1 where the volume has no data or at the window edge.
 float ls_shadow(vec3 rel, vec3 n) {
   vec3 cam = floor(cameraPosition);
   vec3 p = rel + (cameraPosition - cam) + n * 0.55;
@@ -35,7 +40,6 @@ float ls_shadow(vec3 rel, vec3 n) {
   vec3 f = g - i0f;
   ivec3 c0 = ivec3(i0f) + ivec3(cam);
   ivec3 origin = lf_origin(ivec3(cam));
-  vec3 dsum = vec3(0.0);
   float vsum = 0.0;
   float wsum = 0.0;
   for (int i = 0; i < 8; i++) {
@@ -48,20 +52,13 @@ float ls_shadow(vec3 rel, vec3 n) {
     vec3 wt3 = mix(vec3(1.0) - f, f, vec3(o));
     vec4 s = texelFetch(lightvisTex, lf_index(c), 0);
     float wt = wt3.x * wt3.y * wt3.z * step(0.001, s.a);
-    dsum += (s.rgb - 0.5) * 2.0 * wt;
     vsum += s.a * wt;
     wsum += wt;
   }
   if (wsum <= 0.0001) {
     return 1.0;
   }
-  vec3 d = dsum / wsum;
-  float vis = vsum / wsum;
-  float conf = length(d);
-  float facing = conf > 0.01 ? dot(n, d / conf) : 0.0;
-  float lit = mix(LS_FACING_FLOOR, 1.0, clamp(facing * 0.7 + 0.3, 0.0, 1.0));
-  float res = vis * mix(1.0, lit, min(conf, 1.0));
-  return mix(1.0, res, fade);
+  return mix(1.0, vsum / wsum, fade);
 }
 #endif
 
