@@ -160,7 +160,8 @@ export const GROUPS = [
       profiles: { HIGH: '64', ULTRA: '64' } },
     { name: 'COLORED_LIGHT_QUALITY', def: '0', values: '0 1', hidden: true,
       profiles: { HIGH: '1', ULTRA: '1' } },
-    { name: 'LIGHT_SHADOWS', def: '0', values: '0 1', hidden: true },
+    { name: 'LIGHT_SHADOWS', def: '0', values: '0 1', hidden: true,
+      profiles: { HIGH: '1', ULTRA: '1' } },
     { name: 'COLORED_LIGHT_REDSTONE_WIRE', def: '1', values: '0 1' },
   ] },
   { comment: 'Volumetric light (Overworld only)', options: [

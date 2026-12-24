@@ -13,6 +13,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 - Clouds at sunset no longer show dark speckle at Quality and Ultra. Their clouds are now averaged over more frames.
+- Quality and Ultra cast soft block light shadows again: a solid block that hides the only nearby light darkens the surface behind it. Lamp lit rooms stay evenly lit; the dark blotches of the old method are gone. In a place full of lights this costs about 2 percent FPS.
 
 ## [1.2.0] - 2026-12-09
 
