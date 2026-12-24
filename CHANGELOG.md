@@ -11,6 +11,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - The lighting pass computes values that are the same for every pixel (sun direction, light colour, sky ambient colours) once per frame. All presets gain 1 to 2 percent with the same picture.
 - Quality and Ultra draw sun shadows up to 128 blocks from you instead of 192. Farther terrain keeps its simple shading. This saves about 3.5 percent frame time; set Shadow Distance to 192 for the old look.
 
+### Fixed
+- Clouds at sunset no longer show dark speckle at Quality and Ultra. Their clouds are now averaged over more frames.
+
 ## [1.2.0] - 2026-12-09
 
 ### Highlights

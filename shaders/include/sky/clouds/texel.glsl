@@ -12,9 +12,9 @@ const float CLOUD_SKIPPED_A = 1.001;
 
 // History weight at one march per texel and frame.
 #if CLOUD_QUALITY >= 3
-const float CLOUD_HIST_W = 0.8;
+const float CLOUD_HIST_W = 0.95;
 #elif CLOUD_QUALITY == 2
-const float CLOUD_HIST_W = 0.87;
+const float CLOUD_HIST_W = 0.95;
 #else
 const float CLOUD_HIST_W = 0.92;
 #endif

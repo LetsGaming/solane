@@ -412,3 +412,8 @@ test('the Ultra cloud march uses 4 sun light taps and a shortest step of 8.5 blo
   assert.match(ultra, /const int CLOUD_LIGHT_TAPS = 4;/);
   assert.match(ultra, /const float CLOUD_FINE_MIN = 8\.5;/);
 });
+
+test('#40 the Ultra and Quality clouds keep a history weight of 0.95', () => {
+  const texel = read('include/sky/clouds/texel.glsl');
+  assert.match(texel, /#if CLOUD_QUALITY >= 3\r?\nconst float CLOUD_HIST_W = 0\.95;\r?\n#elif CLOUD_QUALITY == 2\r?\nconst float CLOUD_HIST_W = 0\.95;/);
+});
