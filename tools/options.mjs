@@ -99,7 +99,7 @@ export const GROUPS = [
     { name: 'SHADOW_QUALITY', def: '1536', values: '1024 1536 2048',
       profiles: { LOW: '1024', LEAN: '1024', HIGH: '2048', ULTRA: '2048' } },
     { name: 'SHADOW_DISTANCE', def: '128', values: '64 96 128 160 192',
-      profiles: { LOW: '64', LEAN: '96', HIGH: '192', ULTRA: '192' } },
+      profiles: { LOW: '64', LEAN: '96' } },
     { name: 'SHADOW_FADE_START', def: '80', values: '50 55 60 65 70 75 80', hidden: true,
       profiles: { LOW: '65', LEAN: '65' } },
     { name: 'SHADOW_SOFTNESS', def: '0', values: '0 1 2' },

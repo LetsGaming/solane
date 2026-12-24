@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 - Solid blocks are drawn without a transparency test, and the sky map for water reflections skips an unused border. Together this saves 0.03 to 0.08 ms per frame at 1440p on an RX 9060 XT.
+- Quality and Ultra draw sun shadows up to 128 blocks from you instead of 192. Farther terrain keeps its simple shading. This saves about 3.5 percent frame time; set Shadow Distance to 192 for the old look.
 
 ## [1.2.0] - 2026-12-09
 
