@@ -149,13 +149,13 @@ const float CN_CORE_KNEE = 1.6;
 // out from fade start to range end. Earth R is the radius of the sphere that bends the layer down toward the horizon.
 const float CLOUD_EARTH_R = 24000.0;
 #if CLOUD_QUALITY >= 3
-const float CLOUD_FINE_MIN = 7.0;
+const float CLOUD_FINE_MIN = 8.5;
 const float CLOUD_FINE_MAX = 40.0;
 const float CLOUD_STEP_FAR = 3000.0;
 const float CLOUD_RANGE_END = 4200.0;
 const float CLOUD_FADE_START = 3000.0;
 const float CLOUD_STOP = 0.02;
-const int CLOUD_LIGHT_TAPS = 8;
+const int CLOUD_LIGHT_TAPS = 4;
 const int CLOUD_FINE_STEPS = 160;
 const int CLOUD_COARSE_STEPS = 24;
 const int CLOUD_UP_TAPS = 3;
