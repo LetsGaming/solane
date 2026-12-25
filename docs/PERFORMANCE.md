@@ -26,6 +26,8 @@ Measured frame times of the five presets. Use them to compare the presets with e
 
 On this card, Low-end PC is about 0.2 ms faster than Fast. Ultra is a maximum quality preset for strong graphics cards. Its finest clouds cost most of the difference to Quality.
 
+The tables were measured before Quality and Ultra got block light shadows back. In paired runs these cost 0.05 ms on open terrain and 0.11 ms in a place full of lights at Quality, so expect Quality and Ultra to be 1 to 2 percent slower than the tables say.
+
 ## Method
 
 > **Needs maintenance.** Update the card, the game and mod versions and the scene when the measurement setup changes.
